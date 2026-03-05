@@ -1,0 +1,23 @@
+.card {
+  border: 1px solid var(--line);
+  background: var(--hud-bg);
+  border-radius: 14px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.02), 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.header {
+  border-bottom: 1px solid var(--line);
+  padding: 0.8rem 1rem;
+  font-family: var(--font-head);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-cyan);
+  font-size: 0.86rem;
+}
+
+.body {
+  padding: 0.9rem 1rem;
+}
+
+

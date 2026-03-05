@@ -1,0 +1,159 @@
+/*!***********************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[15].oneOf[5].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[15].oneOf[5].use[3]!./app/(components)/SudokuModal.module.css ***!
+  \***********************************************************************************************************************************************************************************************************************************************************************************/
+.SudokuModal_overlay__XhCV5 {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.9);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.SudokuModal_modal__M0ODo {
+  width: min(980px, 98vw);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(4, 16, 23, 0.95), rgba(2, 7, 11, 0.95));
+  box-shadow: 0 0 40px rgba(0, 246, 255, 0.12);
+  padding: 1rem;
+}
+
+.SudokuModal_header__Tx2lc {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.7rem;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+
+.SudokuModal_header__Tx2lc h2 {
+  margin: 0;
+  font-size: 0.95rem;
+  animation: SudokuModal_glitch__zrKl7 280ms linear 3;
+}
+
+.SudokuModal_boot__bZuSt {
+  min-height: 380px;
+  display: grid;
+  place-items: center;
+  color: var(--accent-cyan);
+  font-size: 1.05rem;
+  letter-spacing: 0.12em;
+}
+
+.SudokuModal_controls__P7qZM {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-bottom: 0.8rem;
+}
+
+.SudokuModal_controls__P7qZM label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+}
+
+.SudokuModal_controls__P7qZM select,
+.SudokuModal_controls__P7qZM input {
+  background: #02080d;
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 0.35rem;
+  border-radius: 8px;
+}
+
+.SudokuModal_board__JRPDJ {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(28px, 56px));
+  justify-content: center;
+  gap: 3px;
+  padding: 8px;
+  background: rgba(0, 10, 16, 0.9);
+  border: 1px solid rgba(0, 246, 255, 0.25);
+  border-radius: 10px;
+}
+
+.SudokuModal_cell__iEm5i {
+  border: 1px solid rgba(0, 246, 255, 0.28);
+  background: rgba(2, 24, 33, 0.9);
+  color: #e8feff;
+  text-align: center;
+  height: clamp(30px, 6vw, 48px);
+  font-size: 1.05rem;
+  font-weight: 600;
+  border-radius: 4px;
+}
+
+.SudokuModal_cell__iEm5i:focus-visible {
+  outline: 2px solid #ff4ddb;
+  outline-offset: 1px;
+  background: rgba(31, 8, 33, 0.88);
+}
+
+.SudokuModal_fixed__8Ab1a {
+  color: var(--accent-cyan);
+  background: rgba(0, 37, 50, 0.95);
+  font-weight: 800;
+}
+
+/* 3x3 vertical separators */
+.SudokuModal_cell__iEm5i:nth-child(9n + 3),
+.SudokuModal_cell__iEm5i:nth-child(9n + 6) {
+  border-right: 2px solid rgba(255, 77, 219, 0.9);
+}
+
+/* 3x3 horizontal separators */
+.SudokuModal_cell__iEm5i:nth-child(n + 19):nth-child(-n + 27),
+.SudokuModal_cell__iEm5i:nth-child(n + 46):nth-child(-n + 54) {
+  border-bottom: 2px solid rgba(255, 77, 219, 0.9);
+}
+
+/* outer border */
+.SudokuModal_cell__iEm5i:nth-child(-n + 9) {
+  border-top: 2px solid rgba(0, 246, 255, 0.95);
+}
+
+.SudokuModal_cell__iEm5i:nth-child(9n + 1) {
+  border-left: 2px solid rgba(0, 246, 255, 0.95);
+}
+
+.SudokuModal_cell__iEm5i:nth-child(9n) {
+  border-right: 2px solid rgba(0, 246, 255, 0.95);
+}
+
+.SudokuModal_cell__iEm5i:nth-child(n + 73) {
+  border-bottom: 2px solid rgba(0, 246, 255, 0.95);
+}
+
+.SudokuModal_conflict__yp3Or {
+  border-color: #ff4d6d !important;
+  animation: SudokuModal_conflictFlash__qpzJs 180ms ease 2;
+}
+
+.SudokuModal_complete__TQIEa {
+  margin-top: 0.95rem;
+  border: 1px solid rgba(0, 246, 255, 0.3);
+  padding: 0.8rem;
+  color: var(--accent-cyan);
+  animation: SudokuModal_glitch__zrKl7 260ms linear 4;
+}
+
+.SudokuModal_badgeRow__6fdsX {
+  margin-top: 0.55rem;
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+@keyframes SudokuModal_conflictFlash__qpzJs {
+  from {
+    background: rgba(255, 77, 109, 0.3);
+  }
+  to {
+    background: rgba(0, 18, 24, 0.6);
+  }
+}

@@ -1,0 +1,42 @@
+﻿.mapWrap {
+  min-height: 360px;
+}
+
+.mapWrap :global(.leaflet-container) {
+  border: 1px solid rgba(0, 246, 255, 0.25);
+  border-radius: 8px;
+  box-shadow: inset 0 0 50px rgba(0, 246, 255, 0.08);
+}
+
+.mapWrap :global(.leaflet-control-zoom a) {
+  background: rgba(0, 10, 16, 0.9);
+  color: #b9fbff;
+  border-color: rgba(0, 246, 255, 0.4);
+}
+
+.mapWrap :global(.leaflet-popup-content-wrapper),
+.mapWrap :global(.leaflet-popup-tip) {
+  background: rgba(0, 10, 16, 0.96);
+  color: #d8feff;
+  border: 1px solid rgba(0, 246, 255, 0.4);
+}
+
+.legend {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.77rem;
+}
+
+.mapWrap :global(.highSeverityNode) {
+  animation: mapPulse 700ms ease-in-out infinite;
+}
+
+@keyframes mapPulse {
+  0%,
+  100% {
+    stroke-opacity: 0.45;
+  }
+  50% {
+    stroke-opacity: 1;
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "vulnerabilities": [
+    {
+      "cveID": "CVE-2026-10001",
+      "vendorProject": "ACME",
+      "product": "Edge Gateway",
+      "vulnerabilityName": "Unsafe Deserialization RCE",
+      "shortDescription": "Attackers can execute arbitrary code through crafted payloads.",
+      "dateAdded": "2026-03-01"
+    },
+    {
+      "cveID": "CVE-2026-80808",
+      "vendorProject": "GovStack",
+      "product": "Identity Node",
+      "vulnerabilityName": "Authentication Bypass",
+      "shortDescription": "An exposed endpoint allows token-less privilege elevation.",
+      "dateAdded": "2026-02-20"
+    }
+  ]
+}
+
+

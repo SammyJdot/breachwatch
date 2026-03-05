@@ -1,0 +1,33 @@
+.button {
+  border: 1px solid var(--line);
+  background: rgba(0, 255, 255, 0.09);
+  color: var(--text);
+  font-family: var(--font-mono);
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 120ms ease, background 120ms ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+  background: rgba(0, 255, 255, 0.17);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+.primary {}
+
+.ghost {
+  background: transparent;
+}
+
+.danger {
+  border-color: #ff4d6d;
+  background: rgba(255, 77, 109, 0.12);
+}
+
+

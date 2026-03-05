@@ -1,0 +1,516 @@
+/*!*******************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[15].oneOf[5].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[15].oneOf[5].use[3]!./app/(components)/Sidebar.module.css ***!
+  \*******************************************************************************************************************************************************************************************************************************************************************************/
+.Sidebar_sidebar__Ur6iS {
+  border-right: 1px solid var(--line);
+  background: rgba(1, 4, 8, 0.92);
+  width: 100%;
+  overflow: hidden;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: 20;
+}
+
+.Sidebar_brandRow__Zq6pV {
+  padding: 1rem 0.8rem;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.Sidebar_hamburger__r_ZUZ {
+  width: 22px;
+  display: grid;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+.Sidebar_hamburger__r_ZUZ span {
+  display: block;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 8px rgba(0, 246, 255, 0.55);
+}
+
+.Sidebar_logo___zWDu {
+  font-family: var(--font-head);
+  letter-spacing: 0.08em;
+  color: var(--accent-cyan);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 180ms ease, transform 180ms ease;
+  pointer-events: none;
+}
+
+.Sidebar_sidebar__Ur6iS:hover .Sidebar_logo___zWDu {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.Sidebar_list__3Ir6I {
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem;
+}
+
+.Sidebar_link__0g_OM {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem;
+  border-radius: 8px;
+  color: var(--muted);
+}
+
+.Sidebar_linkIcon__CDD2i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: rgba(0, 246, 255, 0.7);
+  box-shadow: 0 0 8px rgba(0, 246, 255, 0.4);
+  flex: 0 0 auto;
+}
+
+.Sidebar_linkLabel__nYhEK {
+  white-space: nowrap;
+  opacity: 0;
+  max-width: 0;
+  overflow: hidden;
+  transform: translateX(-6px);
+  transition: opacity 180ms ease, transform 180ms ease, max-width 180ms ease;
+}
+
+.Sidebar_sidebar__Ur6iS:hover .Sidebar_linkLabel__nYhEK {
+  opacity: 1;
+  max-width: 150px;
+  transform: translateX(0);
+}
+
+.Sidebar_link__0g_OM:hover,
+.Sidebar_link__0g_OM:focus-visible {
+  background: rgba(0, 246, 255, 0.12);
+  color: var(--text);
+}
+/*!******************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[15].oneOf[5].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[15].oneOf[5].use[3]!./app/(components)/Topbar.module.css ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************/
+.Topbar_topbar__IOYkN {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 0.8rem;
+  margin-bottom: 0.8rem;
+  align-items: stretch;
+}
+
+.Topbar_info__EE_hC {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 0.65rem 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.Topbar_label__J1SJH {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.Topbar_gauge__TEUUo {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+}
+
+.Topbar_terminal__jpUE_ {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(0, 8, 12, 0.7);
+  padding: 0.65rem 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.Topbar_terminal__jpUE_ span {
+  color: var(--accent-cyan);
+}
+
+.Topbar_terminal__jpUE_ input {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-mono);
+}
+
+.Topbar_terminal__jpUE_ input:focus {
+  outline: none;
+}
+
+@media (max-width: 900px) {
+  .Topbar_topbar__IOYkN {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+/*!*************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[15].oneOf[5].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[15].oneOf[5].use[3]!./components/ui/Card.module.css ***!
+  \*************************************************************************************************************************************************************************************************************************************************************************/
+.Card_card__k57D1 {
+  border: 1px solid var(--line);
+  background: var(--hud-bg);
+  border-radius: 14px;
+  -webkit-backdrop-filter: blur(8px);
+          backdrop-filter: blur(8px);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.02), 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.Card_header__NZ6MT {
+  border-bottom: 1px solid var(--line);
+  padding: 0.8rem 1rem;
+  font-family: var(--font-head);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-cyan);
+  font-size: 0.86rem;
+}
+
+.Card_body__ZctAq {
+  padding: 0.9rem 1rem;
+}
+
+
+
+/*!***************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[15].oneOf[5].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[15].oneOf[5].use[3]!./components/ui/Button.module.css ***!
+  \***************************************************************************************************************************************************************************************************************************************************************************/
+.Button_button__96uC6 {
+  border: 1px solid var(--line);
+  background: rgba(0, 255, 255, 0.09);
+  color: var(--text);
+  font-family: var(--font-mono);
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 120ms ease, background 120ms ease;
+}
+
+.Button_button__96uC6:hover {
+  transform: translateY(-1px);
+  background: rgba(0, 255, 255, 0.17);
+}
+
+.Button_button__96uC6:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+.Button_primary__6_Dls {}
+
+.Button_ghost__gZqlA {
+  background: transparent;
+}
+
+.Button_danger__iwpp7 {
+  border-color: #ff4d6d;
+  background: rgba(255, 77, 109, 0.12);
+}
+
+
+
+/*!******************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[15].oneOf[5].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[15].oneOf[5].use[3]!./components/ui/SlideOver.module.css ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************/
+.SlideOver_overlay__Z49YX {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  z-index: 90;
+}
+
+.SlideOver_panel__9_OCf {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(520px, 95vw);
+  height: 100%;
+  background: #030306;
+  border-left: 1px solid var(--line);
+  box-shadow: -15px 0 40px rgba(0, 0, 0, 0.55);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  animation: SlideOver_slideIn__JEX96 180ms ease;
+}
+
+.SlideOver_header__nvNco {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding: 1rem;
+}
+
+.SlideOver_content__EhlbI {
+  padding: 1rem;
+  overflow: auto;
+}
+
+@keyframes SlideOver_slideIn__JEX96 {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+
+
+/*!**********************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[15].oneOf[5].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[15].oneOf[5].use[3]!./app/(components)/ThreatFeed.module.css ***!
+  \**********************************************************************************************************************************************************************************************************************************************************************************/
+.ThreatFeed_wrap__ldVoz {
+  min-height: 520px;
+}
+
+.ThreatFeed_feed__LSO_0 {
+  max-height: 590px;
+  overflow: auto;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.ThreatFeed_item__YtchB {
+  text-align: left;
+  border: 1px solid var(--line);
+  background: rgba(0, 22, 29, 0.45);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 0.65rem;
+  cursor: pointer;
+}
+
+.ThreatFeed_item__YtchB:hover,
+.ThreatFeed_item__YtchB:focus-visible {
+  border-color: var(--accent-cyan);
+}
+
+.ThreatFeed_alert__sLSzf {
+  animation: ThreatFeed_glitch__uHigr 280ms linear 2;
+  border-color: rgba(255, 77, 109, 0.55);
+}
+
+.ThreatFeed_row__vqfNX {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.ThreatFeed_meta__JQgPz {
+  color: var(--accent-magenta);
+  font-size: 0.75rem;
+}
+
+.ThreatFeed_detail__LL4Uh {
+  display: grid;
+  gap: 0.7rem;
+}
+
+
+
+/*!*********************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[15].oneOf[5].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[15].oneOf[5].use[3]!./app/(components)/RiskGauge.module.css ***!
+  \*********************************************************************************************************************************************************************************************************************************************************************************/
+.RiskGauge_wrap__dJBiZ {
+  min-height: 320px;
+}
+
+.RiskGauge_gaugeWrap__Ws2eL {
+  position: relative;
+  cursor: pointer;
+}
+
+.RiskGauge_pulse__0qN1u {
+  animation: RiskGauge_pulse__0qN1u 350ms ease 5;
+}
+
+.RiskGauge_score__SEvdn {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.RiskGauge_controls__enqa_ {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.RiskGauge_controls__enqa_ button {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  padding: 0.4rem 0.65rem;
+  cursor: pointer;
+}
+
+.RiskGauge_controls__enqa_ .RiskGauge_active__r4CoA {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+}
+
+@keyframes RiskGauge_pulse__0qN1u {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+
+
+/*!********************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[15].oneOf[5].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[15].oneOf[5].use[3]!./app/(components)/Timeline.module.css ***!
+  \********************************************************************************************************************************************************************************************************************************************************************************/
+.Timeline_wrap__lIDLQ {
+  min-height: 300px;
+}
+
+.Timeline_chart__Ypsza {
+  min-height: 220px;
+}
+
+.Timeline_scrub__6pz_C {
+  width: 100%;
+}
+
+.Timeline_scrubLabel__jg2be {
+  display: block;
+  margin-top: 0.35rem;
+  margin-bottom: 0.35rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+
+
+/*!*************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[15].oneOf[5].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[15].oneOf[5].use[3]!./app/(components)/SectorHeatmap.module.css ***!
+  \*************************************************************************************************************************************************************************************************************************************************************************************/
+.SectorHeatmap_wrap__hpA1Z {
+  min-height: 220px;
+}
+
+.SectorHeatmap_list__lzZ6F {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.SectorHeatmap_row__0puK_ {
+  display: grid;
+  grid-template-columns: 90px 1fr 32px;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.SectorHeatmap_name__E4LjR {
+  text-transform: uppercase;
+  font-size: 0.73rem;
+  color: var(--muted);
+}
+
+.SectorHeatmap_barTrack__epxTA {
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+
+.SectorHeatmap_barFill__VLM_p {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-magenta), var(--accent-cyan));
+}
+
+.SectorHeatmap_value___D27B {
+  text-align: right;
+}
+
+
+
+/*!***************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[15].oneOf[5].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[15].oneOf[5].use[3]!./app/page.module.css ***!
+  \***************************************************************************************************************************************************************************************************************************************************************/
+.page_shell__sIWzo {
+  --sidebar-width: 70px;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  transition: grid-template-columns 220ms ease;
+}
+
+.page_shell__sIWzo:has(aside:hover) {
+  --sidebar-width: 220px;
+}
+
+.page_main__nw1Wk {
+  padding: 1rem;
+  min-width: 0;
+}
+
+.page_alert__wYZwA {
+  margin: 0.5rem 0 1rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid rgba(255, 77, 109, 0.5);
+  background: rgba(255, 77, 109, 0.13);
+  color: #ffd3dc;
+  font-size: 0.88rem;
+  animation: page_glitch__26nHU 300ms linear 4;
+}
+
+.page_grid__JZ9Cz {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 0.9rem;
+}
+
+.page_grid__JZ9Cz > :nth-child(1) {
+  grid-row: span 2;
+}
+
+.page_loading__4WMny {
+  margin-top: 0.8rem;
+  color: var(--muted);
+}
+
+@media (max-width: 1200px) {
+  .page_grid__JZ9Cz {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .page_shell__sIWzo {
+    --sidebar-width: 1fr;
+    grid-template-columns: 1fr;
+  }
+
+  .page_grid__JZ9Cz {
+    grid-template-columns: 1fr;
+  }
+}

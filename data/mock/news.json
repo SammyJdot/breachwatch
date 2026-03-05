@@ -1,0 +1,28 @@
+[
+  {
+    "id": "NEWS-2026-001",
+    "source": "news",
+    "title": "Major cloud provider reports identity system outage after exploit attempts",
+    "description": "Public advisories indicate elevated probing against identity control planes.",
+    "cvss": 7.2,
+    "publishedAt": "2026-03-02T10:00:00.000Z",
+    "isKev": false,
+    "affectedProducts": ["Identity services", "Federation gateways"],
+    "sector": "tech",
+    "geo": { "countryCode": "US", "lat": 37.7749, "lon": -122.4194 }
+  },
+  {
+    "id": "NEWS-2026-002",
+    "source": "news",
+    "title": "Healthcare provider discloses ransomware incident",
+    "description": "Regional systems experienced downtime while incident response teams isolated impacted segments.",
+    "cvss": 8.1,
+    "publishedAt": "2026-02-26T18:20:00.000Z",
+    "isKev": false,
+    "affectedProducts": ["Patient portal", "Billing systems"],
+    "sector": "healthcare",
+    "geo": { "countryCode": "GB", "lat": 51.5072, "lon": -0.1276 }
+  }
+]
+
+

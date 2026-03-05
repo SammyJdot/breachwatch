@@ -1,0 +1,20 @@
+[
+  {
+    "Name": "ExampleBreach",
+    "Title": "Example Corp User Data Exposure",
+    "Domain": "example.com",
+    "BreachDate": "2026-02-10",
+    "Description": "Customer profile records and hashed credentials were exposed.",
+    "DataClasses": ["Email addresses", "IP addresses", "Passwords"]
+  },
+  {
+    "Name": "RetailWave",
+    "Title": "RetailWave Loyalty Breach",
+    "Domain": "retailwave.io",
+    "BreachDate": "2026-01-22",
+    "Description": "Loyalty accounts were accessed through compromised admin credentials.",
+    "DataClasses": ["Names", "Email addresses", "Purchase history"]
+  }
+]
+
+

@@ -1,0 +1,44 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  z-index: 90;
+}
+
+.panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(520px, 95vw);
+  height: 100%;
+  background: #030306;
+  border-left: 1px solid var(--line);
+  box-shadow: -15px 0 40px rgba(0, 0, 0, 0.55);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  animation: slideIn 180ms ease;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding: 1rem;
+}
+
+.content {
+  padding: 1rem;
+  overflow: auto;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+

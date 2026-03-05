@@ -1,0 +1,21 @@
+.wrap {
+  min-height: 300px;
+}
+
+.chart {
+  min-height: 220px;
+}
+
+.scrub {
+  width: 100%;
+}
+
+.scrubLabel {
+  display: block;
+  margin-top: 0.35rem;
+  margin-bottom: 0.35rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+

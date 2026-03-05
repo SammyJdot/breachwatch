@@ -1,0 +1,48 @@
+.wrap {
+  min-height: 520px;
+}
+
+.feed {
+  max-height: 590px;
+  overflow: auto;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.item {
+  text-align: left;
+  border: 1px solid var(--line);
+  background: rgba(0, 22, 29, 0.45);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 0.65rem;
+  cursor: pointer;
+}
+
+.item:hover,
+.item:focus-visible {
+  border-color: var(--accent-cyan);
+}
+
+.alert {
+  animation: glitch 280ms linear 2;
+  border-color: rgba(255, 77, 109, 0.55);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.meta {
+  color: var(--accent-magenta);
+  font-size: 0.75rem;
+}
+
+.detail {
+  display: grid;
+  gap: 0.7rem;
+}
+
+

@@ -1,0 +1,42 @@
+[00:00:02.006] Server  LOG     ✓ Ready in 1640ms
+[00:00:06.511] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:06.758] Browser ERROR   uncaughtError: Error: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HTTPAccessFallbackBoundary notFound={<SegmentViewNode>} forbidden={undefined} unauthorized={undefined}>
+      <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<SegmentViewNode>} forbidden={undefined} ...>
+        <RedirectBoundary>
+          <RedirectErrorBoundary router={{...}}>
+            <InnerLayoutRouter url="/" tree={[...]} params={{}} cacheNode={{rsc:<Fragment>, ...}} segmentPath={[...]} ...>
+              <SegmentViewNode type="page" pagePath="page.tsx">
+                <SegmentTrieNode>
+                <ClientPageRoot Component={function Page} serverProvidedParams={{...}}>
+                  <Page params={Promise} searchParams={Promise}>
+                    <main className="page_shell...">
+                      <Sidebar>
+                      <section className="page_main_...">
+                        <Topbar threatScore={0} lastUpdated="2026-03-05..." onCommand={function onCommand}>
+                          <header className="Topbar_top...">
+                            <div>
+                            <div className="Topbar_inf...">
+                              <span>
+                              <strong>
++                               3/5/2026, 3:07:11 PM
+-                               3/5/2026, 3:07:09 PM
+                            ...
+                        ...
+              ...
+            ...
+
+[00:00:07.910] Server  INFO    [breachwatch] HIBP_API_KEY missing; using news fallback
+[00:00:08.429] Server  INFO    [breachwatch] threat stream generated (150 items)

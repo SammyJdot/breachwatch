@@ -1,0 +1,156 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.9);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.modal {
+  width: min(980px, 98vw);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(4, 16, 23, 0.95), rgba(2, 7, 11, 0.95));
+  box-shadow: 0 0 40px rgba(0, 246, 255, 0.12);
+  padding: 1rem;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.7rem;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+
+.header h2 {
+  margin: 0;
+  font-size: 0.95rem;
+  animation: glitch 280ms linear 3;
+}
+
+.boot {
+  min-height: 380px;
+  display: grid;
+  place-items: center;
+  color: var(--accent-cyan);
+  font-size: 1.05rem;
+  letter-spacing: 0.12em;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-bottom: 0.8rem;
+}
+
+.controls label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+}
+
+.controls select,
+.controls input {
+  background: #02080d;
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 0.35rem;
+  border-radius: 8px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(28px, 56px));
+  justify-content: center;
+  gap: 3px;
+  padding: 8px;
+  background: rgba(0, 10, 16, 0.9);
+  border: 1px solid rgba(0, 246, 255, 0.25);
+  border-radius: 10px;
+}
+
+.cell {
+  border: 1px solid rgba(0, 246, 255, 0.28);
+  background: rgba(2, 24, 33, 0.9);
+  color: #e8feff;
+  text-align: center;
+  height: clamp(30px, 6vw, 48px);
+  font-size: 1.05rem;
+  font-weight: 600;
+  border-radius: 4px;
+}
+
+.cell:focus-visible {
+  outline: 2px solid #ff4ddb;
+  outline-offset: 1px;
+  background: rgba(31, 8, 33, 0.88);
+}
+
+.fixed {
+  color: var(--accent-cyan);
+  background: rgba(0, 37, 50, 0.95);
+  font-weight: 800;
+}
+
+/* 3x3 vertical separators */
+.cell:nth-child(9n + 3),
+.cell:nth-child(9n + 6) {
+  border-right: 2px solid rgba(255, 77, 219, 0.9);
+}
+
+/* 3x3 horizontal separators */
+.cell:nth-child(n + 19):nth-child(-n + 27),
+.cell:nth-child(n + 46):nth-child(-n + 54) {
+  border-bottom: 2px solid rgba(255, 77, 219, 0.9);
+}
+
+/* outer border */
+.cell:nth-child(-n + 9) {
+  border-top: 2px solid rgba(0, 246, 255, 0.95);
+}
+
+.cell:nth-child(9n + 1) {
+  border-left: 2px solid rgba(0, 246, 255, 0.95);
+}
+
+.cell:nth-child(9n) {
+  border-right: 2px solid rgba(0, 246, 255, 0.95);
+}
+
+.cell:nth-child(n + 73) {
+  border-bottom: 2px solid rgba(0, 246, 255, 0.95);
+}
+
+.conflict {
+  border-color: #ff4d6d !important;
+  animation: conflictFlash 180ms ease 2;
+}
+
+.complete {
+  margin-top: 0.95rem;
+  border: 1px solid rgba(0, 246, 255, 0.3);
+  padding: 0.8rem;
+  color: var(--accent-cyan);
+  animation: glitch 260ms linear 4;
+}
+
+.badgeRow {
+  margin-top: 0.55rem;
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+@keyframes conflictFlash {
+  from {
+    background: rgba(255, 77, 109, 0.3);
+  }
+  to {
+    background: rgba(0, 18, 24, 0.6);
+  }
+}
