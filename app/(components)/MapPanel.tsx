@@ -15,7 +15,7 @@ interface MapPanelProps {
 
 export function MapPanel({ items }: MapPanelProps) {
   return (
-    <Card title="Geographic Map">
+    <Card title="Live Global Map">
       <LeafletCanvas items={items} />
     </Card>
   );

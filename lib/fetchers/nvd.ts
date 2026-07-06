@@ -1,4 +1,3 @@
-import nvdMock from '@/data/mock/nvd.json';
 import type { NvdCveItem, NvdCveResponse, ThreatItem } from '@/lib/types';
 import { fetchWithBackoff } from '@/lib/server/http';
 
@@ -26,21 +25,38 @@ function extractProducts(cve: NvdCveItem): string[] {
       });
     });
   });
-  return Array.from(set).slice(0, 4);
+  return Array.from(set).slice(0, 5);
+}
+
+function severityFromCvss(score: number | null): ThreatItem['severity'] {
+  if (score === null) return 'unknown';
+  if (score >= 9) return 'critical';
+  if (score >= 7) return 'high';
+  if (score >= 4) return 'medium';
+  return 'low';
+}
+
+function nvdDate(date: Date): string {
+  return date.toISOString().replace('Z', '').slice(0, 23);
 }
 
 function toThreats(payload: NvdCveResponse): ThreatItem[] {
   return (payload.vulnerabilities ?? []).map((entry) => {
     const cve = entry.cve;
+    const cvss = extractCvss(cve);
     return {
       id: cve.id,
       source: 'nvd',
       title: cve.id,
       description: pickDescription(cve.descriptions),
-      cvss: extractCvss(cve),
+      cvss,
       publishedAt: cve.published ?? new Date().toISOString(),
       isKev: false,
-      affectedProducts: extractProducts(cve)
+      affectedProducts: extractProducts(cve),
+      sourceName: 'NVD CVE 2.0',
+      sourceUrl: `https://nvd.nist.gov/vuln/detail/${cve.id}`,
+      severity: severityFromCvss(cvss),
+      geo: { countryCode: 'GLOBAL', lat: 20, lon: 0 }
     } satisfies ThreatItem;
   });
 }
@@ -48,24 +64,21 @@ function toThreats(payload: NvdCveResponse): ThreatItem[] {
 export async function fetchNvdCves(minCvss?: number): Promise<ThreatItem[]> {
   const apiKey = process.env.NVD_API_KEY;
   const url = new URL('https://services.nvd.nist.gov/rest/json/cves/2.0');
-  url.searchParams.set('resultsPerPage', '60');
+  const end = new Date();
+  const start = new Date(end.getTime() - 14 * 24 * 60 * 60 * 1000);
+
+  url.searchParams.set('resultsPerPage', '120');
   url.searchParams.set('startIndex', '0');
+  url.searchParams.set('pubStartDate', nvdDate(start));
+  url.searchParams.set('pubEndDate', nvdDate(end));
 
-  try {
-    const response = await fetchWithBackoff(url.toString(), {
-      headers: apiKey ? { apiKey } : undefined,
-      next: { revalidate: 300 }
-    });
-    const data = (await response.json()) as NvdCveResponse;
-    const normalized = toThreats(data);
-    return typeof minCvss === 'number'
-      ? normalized.filter((item) => (item.cvss ?? 0) >= minCvss)
-      : normalized;
-  } catch (error) {
-    console.error('[breachwatch] NVD fetch failed; using mock data', error);
-    const mock = toThreats(nvdMock as NvdCveResponse);
-    return typeof minCvss === 'number' ? mock.filter((item) => (item.cvss ?? 0) >= minCvss) : mock;
-  }
+  const response = await fetchWithBackoff(url.toString(), {
+    headers: apiKey ? { apiKey } : undefined,
+    next: { revalidate: 300 }
+  });
+  const data = (await response.json()) as NvdCveResponse;
+  const normalized = toThreats(data);
+  return typeof minCvss === 'number'
+    ? normalized.filter((item) => (item.cvss ?? 0) >= minCvss)
+    : normalized;
 }
-
-

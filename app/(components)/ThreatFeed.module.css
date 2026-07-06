@@ -14,7 +14,7 @@
   border: 1px solid var(--line);
   background: rgba(0, 22, 29, 0.45);
   color: var(--text);
-  border-radius: 10px;
+  border-radius: 8px;
   padding: 0.65rem;
   cursor: pointer;
 }
@@ -46,3 +46,27 @@
 }
 
 
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.linkButton {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(0, 246, 255, 0.35);
+  border-radius: 8px;
+  padding: 0 0.75rem;
+  background: rgba(0, 246, 255, 0.08);
+  color: var(--text);
+  font-size: 0.82rem;
+}
+
+.linkButton:hover,
+.linkButton:focus-visible {
+  border-color: var(--accent-cyan);
+}

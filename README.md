@@ -1,6 +1,6 @@
 # BreachWatch
 
-Ultra-cyber Next.js (App Router) + TypeScript dashboard for live threat telemetry (NVD + CISA KEV + optional HIBP), with a hidden cyber Sudoku Easter egg.
+Ultra-cyber Next.js (App Router) + TypeScript dashboard for live global threat telemetry (NVD + CISA KEV + GitHub Security Advisories + regional advisory RSS + optional HIBP), with a hidden cyber Sudoku Easter egg.
 
 ## Stack
 
@@ -8,7 +8,7 @@ Ultra-cyber Next.js (App Router) + TypeScript dashboard for live threat telemetr
 - Custom CSS (global + CSS Modules, no Tailwind)
 - Recharts (risk/timeline charts)
 - Leaflet + react-leaflet (geo map)
-- Server API route with in-memory TTL caching
+- Server API route with in-memory TTL caching and per-source live health
 - Jest tests for Sudoku engine
 
 ## Environment Variables
@@ -23,9 +23,10 @@ NEXT_PUBLIC_MAPTILER_KEY=
 ```
 
 Notes:
-- `HIBP_API_KEY` is optional. If missing, app falls back to local cyber news mock data.
+- `HIBP_API_KEY` is optional. If missing, the HIBP source is skipped rather than mocked.
 - `HIBP_DOMAINS` is optional; used only when `HIBP_API_KEY` is present.
-- `NVD_API_KEY` is optional. If NVD fetch fails or is rate-limited, app falls back to local NVD mock data.
+- `NVD_API_KEY` is optional, but recommended for higher NVD rate limits.
+- BreachWatch now returns live sources only. If a source is unavailable, `/api/v1/threats` includes a failed source status and continues with other successful live feeds.
 - `NEXT_PUBLIC_MAPTILER_KEY` is optional and currently unused because OpenStreetMap tiles are the default.
 
 ## Run Local
@@ -49,7 +50,7 @@ Normalized item shape:
 ```ts
 {
   id: string;
-  source: 'nvd' | 'cisa' | 'hibp' | 'news';
+  source: 'nvd' | 'cisa' | 'hibp' | 'github' | 'advisory';
   title: string;
   description: string;
   cvss: number | null;
@@ -57,6 +58,9 @@ Normalized item shape:
   isKev: boolean;
   affectedProducts: string[];
   geo?: { countryCode?: string; lat?: number; lon?: number };
+  sourceName?: string;
+  sourceUrl?: string;
+  severity?: 'critical' | 'high' | 'medium' | 'low' | 'unknown';
 }
 ```
 

@@ -9,7 +9,9 @@ interface LeafletCanvasProps {
 }
 
 export function LeafletCanvas({ items }: LeafletCanvasProps) {
-  const mapItems = items.filter((item) => item.geo?.lat && item.geo?.lon).slice(0, 80);
+  const mapItems = items
+    .filter((item) => typeof item.geo?.lat === 'number' && typeof item.geo?.lon === 'number')
+    .slice(0, 120);
 
   return (
     <div className={styles.mapWrap}>
@@ -25,7 +27,7 @@ export function LeafletCanvas({ items }: LeafletCanvasProps) {
           url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
         />
         {mapItems.map((item) => {
-          const high = (item.cvss ?? 0) >= 9;
+          const high = item.isKev || item.severity === 'critical' || (item.cvss ?? 0) >= 9;
           return (
             <CircleMarker
               key={`${item.id}-${item.publishedAt}`}
@@ -42,13 +44,15 @@ export function LeafletCanvas({ items }: LeafletCanvasProps) {
                 <strong>{item.id}</strong>
                 <br />
                 {item.title}
+                <br />
+                <span>{item.sourceName ?? item.source.toUpperCase()} / {item.geo?.countryCode ?? 'GLOBAL'}</span>
               </Popup>
             </CircleMarker>
           );
         })}
       </MapContainer>
       <div className={styles.legend}>
-        High severity nodes pulse red. Tiles: OpenStreetMap + CARTO.
+        Markers use source region when available; GLOBAL markers represent broadly affected software advisories. High severity pulses red.
       </div>
     </div>
   );

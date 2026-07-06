@@ -40,3 +40,15 @@ https://react.dev/link/hydration-mismatch
 
 [00:00:07.910] Server  INFO    [breachwatch] HIBP_API_KEY missing; using news fallback
 [00:00:08.429] Server  INFO    [breachwatch] threat stream generated (150 items)
+[00:12:41.807] Server  ERROR   SocketError: other side closed
+[00:12:41.808] Server  ERROR   ⨯ "uncaughtException:" SocketError: other side closed
+[00:12:41.809] Server  ERROR   ⨯ "uncaughtException: " SocketError: other side closed
+[00:12:44.106] Server  ERROR   SocketError: other side closed
+[00:12:44.107] Server  ERROR   ⨯ "uncaughtException:" SocketError: other side closed
+[00:12:44.107] Server  ERROR   ⨯ "uncaughtException: " SocketError: other side closed
+[00:12:44.108] Server  ERROR   SocketError: other side closed
+[00:12:44.108] Server  ERROR   ⨯ "uncaughtException:" SocketError: other side closed
+[00:12:44.108] Server  ERROR   ⨯ "uncaughtException: " SocketError: other side closed
+[00:12:44.109] Server  ERROR   SocketError: other side closed
+[00:12:44.109] Server  ERROR   ⨯ "uncaughtException:" SocketError: other side closed
+[00:12:44.110] Server  ERROR   ⨯ "uncaughtException: " SocketError: other side closed

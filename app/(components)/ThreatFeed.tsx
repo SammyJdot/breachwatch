@@ -11,6 +11,11 @@ interface ThreatFeedProps {
   items: ThreatItem[];
 }
 
+function formatSeverity(item: ThreatItem): string {
+  if (item.isKev) return 'KEV';
+  return item.severity?.toUpperCase() ?? 'UNKNOWN';
+}
+
 export function ThreatFeed({ items }: ThreatFeedProps) {
   const [openId, setOpenId] = useState<string | null>(null);
   const [visibleCount, setVisibleCount] = useState(20);
@@ -32,16 +37,16 @@ export function ThreatFeed({ items }: ThreatFeedProps) {
         {visibleItems.map((item) => (
           <button
             key={`${item.source}-${item.id}`}
-            className={`${styles.item} ${item.isKev || (item.cvss ?? 0) >= 9 ? styles.alert : ''}`}
+            className={`${styles.item} ${item.isKev || item.severity === 'critical' || (item.cvss ?? 0) >= 9 ? styles.alert : ''}`}
             onClick={() => setOpenId(item.id)}
           >
             <div className={styles.row}>
               <strong>{item.id}</strong>
-              <span className={styles.meta}>{item.source.toUpperCase()}</span>
+              <span className={styles.meta}>{formatSeverity(item)}</span>
             </div>
             <p>{item.title}</p>
             <div className={styles.row}>
-              <span>CVSS: {item.cvss ?? 'n/a'}</span>
+              <span>{item.sourceName ?? item.source.toUpperCase()}</span>
               <span>{new Date(item.publishedAt).toLocaleDateString()}</span>
             </div>
           </button>
@@ -52,14 +57,18 @@ export function ThreatFeed({ items }: ThreatFeedProps) {
         {selected ? (
           <div className={styles.detail}>
             <p>{selected.description}</p>
+            <p><strong>Source:</strong> {selected.sourceName ?? selected.source.toUpperCase()}</p>
+            <p><strong>Severity:</strong> {formatSeverity(selected)} {selected.cvss !== null ? `(CVSS ${selected.cvss})` : ''}</p>
             <p><strong>Products:</strong> {selected.affectedProducts.join(', ') || 'Unknown'}</p>
+            <p><strong>Region:</strong> {selected.geo?.countryCode ?? 'GLOBAL'}</p>
             <p><strong>KEV listed:</strong> {selected.isKev ? 'Yes' : 'No'}</p>
-            <Button onClick={() => navigator.clipboard.writeText(selected.id)}>Copy CVE ID</Button>
+            <div className={styles.actions}>
+              <Button onClick={() => navigator.clipboard.writeText(selected.id)}>Copy ID</Button>
+              {selected.sourceUrl ? <a className={styles.linkButton} href={selected.sourceUrl} target="_blank" rel="noreferrer">Open Source</a> : null}
+            </div>
           </div>
         ) : null}
       </SlideOver>
     </Card>
   );
 }
-
-

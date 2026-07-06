@@ -1,4 +1,4 @@
-export type ThreatSource = 'nvd' | 'cisa' | 'hibp' | 'news';
+export type ThreatSource = 'nvd' | 'cisa' | 'hibp' | 'github' | 'advisory';
 
 export interface ThreatGeo {
   countryCode?: string;
@@ -17,6 +17,9 @@ export interface ThreatItem {
   affectedProducts: string[];
   sector?: ThreatSector;
   geo?: ThreatGeo;
+  sourceName?: string;
+  sourceUrl?: string;
+  severity?: 'critical' | 'high' | 'medium' | 'low' | 'unknown';
 }
 
 export type ThreatSector = 'finance' | 'healthcare' | 'retail' | 'gov' | 'tech' | 'other';
@@ -63,6 +66,34 @@ export interface HibpBreachItem {
   DataClasses?: string[];
 }
 
+export interface GithubAdvisoryItem {
+  ghsa_id: string;
+  cve_id?: string | null;
+  url: string;
+  html_url: string;
+  summary: string;
+  description: string;
+  severity: 'critical' | 'high' | 'medium' | 'low';
+  published_at: string;
+  updated_at: string;
+  vulnerabilities?: Array<{
+    package?: {
+      ecosystem?: string;
+      name?: string;
+    };
+  }>;
+  cvss?: {
+    score?: number;
+  };
+}
+
+export interface ThreatSourceStatus {
+  name: string;
+  ok: boolean;
+  count: number;
+  live: boolean;
+  error?: string;
+}
 export interface TimelinePoint {
   label: string;
   count: number;

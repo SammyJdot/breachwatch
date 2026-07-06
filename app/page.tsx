@@ -9,7 +9,7 @@ import { RiskGauge } from './(components)/RiskGauge';
 import { MapPanel } from './(components)/MapPanel';
 import { Timeline } from './(components)/Timeline';
 import { SectorHeatmap } from './(components)/SectorHeatmap';
-import type { ThreatItem } from '@/lib/types';
+import type { ThreatItem, ThreatSourceStatus } from '@/lib/types';
 import styles from './page.module.css';
 
 const SudokuModal = dynamic(() => import('./(components)/SudokuModal').then((m) => m.SudokuModal), {
@@ -20,6 +20,7 @@ const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'Ar
 
 export default function Page() {
   const [items, setItems] = useState<ThreatItem[]>([]);
+  const [sources, setSources] = useState<ThreatSourceStatus[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [lastUpdated, setLastUpdated] = useState(new Date().toISOString());
   const [cutoff, setCutoff] = useState<string | null>(null);
@@ -32,17 +33,22 @@ export default function Page() {
 
     const load = async () => {
       try {
-        const response = await fetch('/api/v1/threats?limit=150');
-        const payload = (await response.json()) as { items: ThreatItem[]; generatedAt?: string };
+        const response = await fetch('/api/v1/threats?limit=180');
+        const payload = (await response.json()) as {
+          items: ThreatItem[];
+          sources?: ThreatSourceStatus[];
+          generatedAt?: string;
+        };
         const nextItems = payload.items ?? [];
 
-        const hasAlert = nextItems.slice(0, 8).some((item) => item.isKev || (item.cvss ?? 0) >= 9);
+        const hasAlert = nextItems.slice(0, 12).some((item) => item.isKev || item.severity === 'critical' || (item.cvss ?? 0) >= 9);
         if (hasAlert) {
           setAlertPulse(true);
           setTimeout(() => setAlertPulse(false), 2200);
         }
 
         setItems(nextItems);
+        setSources(payload.sources ?? []);
         setLastUpdated(payload.generatedAt ?? new Date().toISOString());
       } catch (error) {
         console.error('Failed to fetch threats', error);
@@ -82,10 +88,13 @@ export default function Page() {
   }, [items, cutoff]);
 
   const threatScore = useMemo(() => {
-    const critical = filtered.filter((item) => (item.cvss ?? 0) >= 7);
+    const critical = filtered.filter((item) => (item.cvss ?? 0) >= 7 || item.isKev || item.severity === 'critical');
     if (!critical.length) return 0;
-    return critical.reduce((sum, item) => sum + (item.cvss ?? 0), 0) / critical.length;
+    return critical.reduce((sum, item) => sum + (item.cvss ?? (item.severity === 'critical' ? 9 : 7)), 0) / critical.length;
   }, [filtered]);
+
+  const liveCount = sources.reduce((sum, source) => sum + source.count, 0);
+  const failingSources = sources.filter((source) => !source.ok).length;
 
   return (
     <main className={styles.shell}>
@@ -99,7 +108,21 @@ export default function Page() {
           }}
         />
 
-        {alertPulse ? <div className={styles.alert}>CRITICAL SIGNAL DETECTED // PRIORITY PATCH WINDOW OPEN</div> : null}
+        <div className={styles.sourceBar} aria-label="Live source health">
+          <div className={styles.sourceSummary}>
+            <strong>{liveCount}</strong>
+            <span>live records</span>
+          </div>
+          {sources.map((source) => (
+            <div key={source.name} className={`${styles.sourcePill} ${source.ok ? styles.sourceOk : styles.sourceBad}`} title={source.error ?? source.name}>
+              <span>{source.name}</span>
+              <strong>{source.ok ? source.count : '!'}</strong>
+            </div>
+          ))}
+        </div>
+
+        {alertPulse ? <div className={styles.alert}>CRITICAL LIVE SIGNAL DETECTED // PRIORITY PATCH WINDOW OPEN</div> : null}
+        {failingSources ? <div className={styles.warning}>{failingSources} live source{failingSources > 1 ? 's' : ''} unavailable; showing successful feeds only.</div> : null}
 
         <div className={styles.grid}>
           <ThreatFeed items={filtered} />
@@ -109,12 +132,10 @@ export default function Page() {
           <SectorHeatmap items={filtered} />
         </div>
 
-        {isLoading ? <p className={styles.loading}>Synchronizing threat telemetry...</p> : null}
+        {isLoading ? <p className={styles.loading}>Synchronizing live threat telemetry...</p> : null}
       </section>
 
       {showSudoku ? <SudokuModal open={showSudoku} onClose={() => setShowSudoku(false)} /> : null}
     </main>
   );
 }
-
-
